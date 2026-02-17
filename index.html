@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantic Sahur Alarm 🌙💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0f2e 0%, #2d1b4e 30%, #4a2a6f 60%, #2d1b4e 85%, #0f0720 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100%;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 182, 193, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(200, 100, 200, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 1.2s ease-in;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .moon {
+            font-size: 80px;
+            margin-bottom: 30px;
+            display: inline-block;
+            animation: float 4s ease-in-out infinite, glow 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 182, 193, 0.6));
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 182, 193, 0.6));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 182, 193, 0.9));
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 182, 193, 0.3);
+            border-radius: 25px;
+            padding: 50px 40px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(200, 100, 200, 0.2),
+                        0 0 60px rgba(255, 182, 193, 0.1),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            animation: slideUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffc0cb 0%, #ff69b4 30%, #da70d6 70%, #ba55d3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1em;
+            color: rgba(255, 182, 193, 0.8);
+            margin-bottom: 30px;
+        }
+
+        .alarm-display {
+            background: linear-gradient(135deg, rgba(255, 214, 232, 0.1) 0%, rgba(200, 132, 208, 0.1) 100%);
+            border: 2px solid #ff69b4;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            font-size: 3.5em;
+            font-weight: 800;
+            color: #ff69b4;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+            letter-spacing: 5px;
+        }
+
+        .time-input-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .input-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.9em;
+            color: rgba(255, 182, 193, 0.8);
+            font-weight: 600;
+        }
+
+        input[type="number"] {
+            width: 80px;
+            padding: 12px;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 1.2em;
+            text-align: center;
+            font-weight: 700;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+        }
+
+        input[type="number"]::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 35px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-set {
+            background: linear-gradient(135deg, #ff69b4 0%, #da70d6 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
+        }
+
+        .btn-set:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 105, 180, 0.7);
+        }
+
+        .btn-stop {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(196, 69, 105, 0.5);
+        }
+
+        .btn-stop:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(196, 69, 105, 0.7);
+        }
+
+        .status {
+            font-size: 1em;
+            color: rgba(255, 182, 193, 0.9);
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 214, 232, 0.1);
+            border-radius: 10px;
+            min-height: 25px;
+        }
+
+        .alarm-triggered {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            gap: 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .alarm-triggered.active {
+            display: flex;
+        }
+
+        .alarm-message {
+            font-size: 3em;
+            text-align: center;
+            animation: bounce 1s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .sweet-message {
+            font-size: 1.5em;
+            text-align: center;
+            color: #ff69b4;
+            max-width: 500px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .dismiss-btn {
+            padding: 16px 50px;
+            background: linear-gradient(135deg, #ff69b4 0%, #da70d6 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .dismiss-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 105, 180, 0.8);
+        }
+
+        .love-animation {
+            position: fixed;
+            font-size: 3em;
+            pointer-events: none;
+            z-index: 99;
+            animation: fallDown 3s ease-in forwards;
+        }
+
+        @keyframes fallDown {
+            0% {
+                opacity: 1;
+                transform: translateY(-100px) scale(1);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0.5);
+            }
+        }
+
+        .star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.2;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="moon">🌙</div>
+        
+        <div class="card">
+            <h1>Sahur Alarm</h1>
+            <p class="subtitle">Ingetin pacar untuk sahur 💕</p>
+
+            <div class="alarm-display" id="alarmDisplay">
+                <span id="timeDisplay">00:00</span>
+            </div>
+
+            <div class="time-input-group">
+                <div class="input-wrapper">
+                    <label for="hourInput">Jam</label>
+                    <input type="number" id="hourInput" min="0" max="23" placeholder="00">
+                </div>
+                <div style="display: flex; align-items: flex-end; font-size: 2em; color: #ff69b4; margin-bottom: 10px;">:</div>
+                <div class="input-wrapper">
+                    <label for="minuteInput">Menit</label>
+                    <input type="number" id="minuteInput" min="0" max="59" placeholder="00">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-set" onclick="setAlarm()">Set Alarm ✨</button>
+                <button class="btn-stop" onclick="stopAlarm()" style="display: none;" id="stopBtn">Stop Alarm</button>
+            </div>
+
+            <div class="status" id="status">Siap set alarm untuk pasangan kamu 💕</div>
+        </div>
+    </div>
+
+    <div class="alarm-triggered" id="alarmTriggered">
+        <div class="alarm-message">🌙 SAHUR TIME 🌙</div>
+        <div class="sweet-message" id="sweetMsg">Sayang ayo bangun sahur! 💕</div>
+        <button class="dismiss-btn" onclick="dismissAlarm()">Oke, Udah Bangun! ✨</button>
+    </div>
+
+    <script>
+        let alarmTime = null;
+        let alarmInterval = null;
+        let isAlarmActive = false;
+        let soundLoopId = null;
+
+        const sweetMessages = [
+            "Bangun sayang, waktunya sahur! Jangan sampai terlewat 💕",
+            "Heyy, udah waktunya sahur nih 🌙 Bangun ganti baju dan mandi yuk",
+            "Alarm dari orang yang sayang kamu 💕 Gercep sahur!",
+            "Pagi kamu cantik/ganteng 😘 Tapi harus sahur dulu loh",
+            "Kamu aku, sekarang waktunya sahur bareng 💕",
+            "Jangan males, waktunya sahur nih sobat 🌙",
+            "Sayang, bangun... udah jam sahur 🥺 I love you",
+            "Terakhir kesempatan sahur, yuk bangun! 💕",
+            "Dari aku untuk kamu, reminder untuk sahur ✨",
+            "Ini alarm romantis dari si dia buat kamu 💕 Sahur yuk!"
+        ];
+
+        function createAlarmSound() {
+            // Suara anak kecil imut dengan pitch tinggi
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const now = audioContext.currentTime;
+                
+                // Melodi "Sayang ayo bangun sahur" dengan suara anak kecil yang imut
+                // Pitch tinggi, tempo cepat, cute!
+                const melody = [
+                    // "Sa-yang"
+                    { freq: 784, duration: 0.15 },    // G5
+                    { freq: 880, duration: 0.15 },    // A5
+                    { freq: 784, duration: 0.2 },     // G5
+                    
+                    // "a-yo"
+                    { freq: 1047, duration: 0.15 },   // C6
+                    { freq: 1175, duration: 0.2 },    // D6
+                    
+                    // "ban-gun"
+                    { freq: 1047, duration: 0.15 },   // C6
+                    { freq: 932, duration: 0.15 },    // A#5
+                    { freq: 880, duration: 0.2 },     // A5
+                    
+                    // "sa-hur"
+                    { freq: 1175, duration: 0.15 },   // D6
+                    { freq: 1047, duration: 0.15 },   // C6
+                    { freq: 1175, duration: 0.3 },    // D6
+                ];
+
+                let currentTime = now;
+                
+                melody.forEach((note) => {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    const filter = audioContext.createBiquadFilter();
+                    
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioContext.destination);
+                    
+                    // Suara anak kecil - gunakan sine wave dengan overtone
+                    osc.type = 'sine';
+                    osc.frequency.value = note.freq;
+                    
+                    // Filter untuk membuat suara lebih imut
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 3000;
+                    
+                    // Envelope ADSR yang membuat suara lebih cute
+                    const attackTime = 0.05;
+                    const decayTime = 0.08;
+                    const sustainLevel = 0.6;
+                    const releaseTime = 0.05;
+                    
+                    gain.gain.setValueAtTime(0, currentTime);
+                    gain.gain.linearRampToValueAtTime(0.4, currentTime + attackTime);
+                    gain.gain.linearRampToValueAtTime(sustainLevel * 0.4, currentTime + attackTime + decayTime);
+                    gain.gain.setValueAtTime(sustainLevel * 0.4, currentTime + note.duration - releaseTime);
+                    gain.gain.linearRampToValueAtTime(0, currentTime + note.duration);
+                    
+                    osc.start(currentTime);
+                    osc.stop(currentTime + note.duration);
+                    
+                    currentTime += note.duration + 0.05;
+                });
+
+                // Tambah harmonic overtone untuk membuat lebih cute
+                currentTime = now;
+                melody.forEach((note) => {
+                    const osc2 = audioContext.createOscillator();
+                    const gain2 = audioContext.createGain();
+                    
+                    osc2.connect(gain2);
+                    gain2.connect(audioContext.destination);
+                    
+                    osc2.type = 'triangle';
+                    osc2.frequency.value = note.freq * 2; // Octave lebih tinggi
+                    
+                    gain2.gain.setValueAtTime(0.15, currentTime);
+                    gain2.gain.linearRampToValueAtTime(0.08, currentTime + note.duration);
+                    
+                    osc2.start(currentTime);
+                    osc2.stop(currentTime + note.duration);
+                    
+                    currentTime += note.duration + 0.05;
+                });
+            } catch (e) {
+                console.log('Audio error:', e);
+            }
+        }
+
+        function updateDisplay() {
+            const hours = document.getElementById('hourInput').value.padStart(2, '0');
+            const minutes = document.getElementById('minuteInput').value.padStart(2, '0');
+            document.getElementById('timeDisplay').textContent = `${hours}:${minutes}`;
+        }
+
+        function setAlarm() {
+            const hours = parseInt(document.getElementById('hourInput').value) || 0;
+            const minutes = parseInt(document.getElementById('minuteInput').value) || 0;
+
+            if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
+                document.getElementById('status').textContent = '⚠️ Masukkan jam dan menit yang valid!';
+                return;
+            }
+
+            alarmTime = { hours, minutes };
+            document.getElementById('status').textContent = `✅ Alarm set untuk ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')} 💕`;
+            document.getElementById('stopBtn').style.display = 'inline-block';
+
+            if (alarmInterval) clearInterval(alarmInterval);
+            
+            isAlarmActive = true;
+            checkAlarm();
+        }
+
+        function checkAlarm() {
+            alarmInterval = setInterval(() => {
+                const now = new Date();
+                const currentHours = now.getHours();
+                const currentMinutes = now.getMinutes();
+
+                if (alarmTime && currentHours === alarmTime.hours && currentMinutes === alarmTime.minutes) {
+                    triggerAlarm();
+                    clearInterval(alarmInterval);
+                }
+            }, 1000);
+        }
+
+        function triggerAlarm() {
+            const alarmTriggered = document.getElementById('alarmTriggered');
+            alarmTriggered.classList.add('active');
+
+            const randomMessage = sweetMessages[Math.floor(Math.random() * sweetMessages.length)];
+            document.getElementById('sweetMsg').textContent = randomMessage;
+
+            // Mainkan suara alarm anak kecil
+            createAlarmSound();
+
+            // Ulangi suara setiap 2.5 detik selama alarm aktif
+            soundLoopId = setInterval(() => {
+                if (!document.getElementById('alarmTriggered').classList.contains('active')) {
+                    clearInterval(soundLoopId);
+                } else {
+                    createAlarmSound();
+                }
+            }, 2500);
+
+            // Animasi hati jatuh
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'love-animation';
+                    heart.innerHTML = '💕';
+                    heart.style.left = (Math.random() * 80 + 10) + '%';
+                    heart.style.top = '-100px';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 80);
+            }
+
+            // Buat notifikasi browser jika tersedia
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('Saatnya Sahur! 🌙', {
+                    body: randomMessage,
+                    icon: '🌙'
+                });
+            }
+
+            // Request permission jika belum
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+        }
+
+        function dismissAlarm() {
+            document.getElementById('alarmTriggered').classList.remove('active');
+            if (soundLoopId) {
+                clearInterval(soundLoopId);
+            }
+            document.getElementById('status').textContent = `✅ Alarm sudah berbunyi! Set alarm lagi untuk besok? 💕`;
+        }
+
+        function stopAlarm() {
+            if (alarmInterval) clearInterval(alarmInterval);
+            if (soundLoopId) clearInterval(soundLoopId);
+            isAlarmActive = false;
+            alarmTime = null;
+            document.getElementById('status').textContent = 'Alarm dihentikan. Set ulang waktu jika ingin? 💕';
+            document.getElementById('stopBtn').style.display = 'none';
+        }
+
+        // Update display saat input berubah
+        document.getElementById('hourInput').addEventListener('input', updateDisplay);
+        document.getElementById('minuteInput').addEventListener('input', updateDisplay);
+
+        // Add twinkling stars
+        function createStars() {
+            const body = document.body;
+            for (let i = 0; i < 25; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animation = `twinkle ${2 + Math.random() * 3}s infinite`;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                body.appendChild(star);
+            }
+        }
+
+        createStars();
+
+        // Initialize display
+        updateDisplay();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cf6889bd271fd00',t:'MTc3MTM0NDQwNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
